@@ -10,6 +10,10 @@ body{
 }
 h1{
     color: #D4AF37;
+    font-size: 90px;
+}
+p{
+    font-size: 30px;
 }
 .letter {
 background-color: purple;
