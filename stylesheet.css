@@ -9,13 +9,11 @@ body{
 }
 h1{
     color: #D4AF37;
-    font-size: 45px;
-    margin: 0px;
+    font-size: 45px
 }
 h3{
     color: #F5C6D6;
     font-size: 40px;
-    margin: 0px;
 }
 button{
     background-color: #D4AF37;
