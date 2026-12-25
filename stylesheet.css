@@ -1,5 +1,5 @@
 body{
-    background-image: url("newyear.png") ;
+    background-image: url("./newyear.png") ;
     text-align: center;
     display: flex;
     flex-direction: column;
