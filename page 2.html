@@ -6,10 +6,104 @@
     </head>
 
 <body>
+    <canvas id="fireworks"></canvas>
     <div class="letter">
     <h1> Happy New Year 💝</h1>
     <p> "May this New Year bring you countless reasons to smile, beautiful memories to cherish, dreams that turn into reality, and happiness that stays with you throughout the year. Remember, every new beginning is another chance to make life extraordinary. ❤️✨"</p>
     </div>
+    <script>
+        
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let fireworks = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+const colors = [
+    "#FFFF00",
+    "#00FFFF",
+    "#FFFFFF",
+    "#FF0000",
+    "#00FF00",
+    "#FF8C00",
+    "#0000FF",
+    "#FF1493"
+];
+
+function createFirework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.55;
+
+    const color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    for (let i = 0; i < 120; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 2;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 100,
+            maxLife: 100,
+            color: color,
+            size: Math.random() * 2.5 + 2
+        });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vx *= 0.98;
+        p.vy *= 0.98;
+        p.vy += 0.025;
+
+        p.life--;
+
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = p.color;
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) {
+            particles.splice(index, 1);
+        }
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(animate);
+}
+
+// Create fireworks every 700 milliseconds
+setInterval(createFirework, 700);
+
+// Start animation
+animate();
+
+    </script>
 
 </body>
 </html>
